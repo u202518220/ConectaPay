@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConectaPay — Billetera Digital Segura e Intuitiva</title>
+  <!-- Tipografía legible y jerarquizada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Iconos Phosphor (Claros y consistentes) -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE SEGURIDAD Y PERFIL (30% Azul Oscuro) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <i class="ph-bold ph-wallet"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">ConectaPay</h1>
+          <span class="brand-subtitle">Billetera Digital Inteligente</span>
+        </div>
+      </div>
+
+      <!-- Señalización permanente de seguridad -->
+      <div class="security-status-pill" role="status" aria-live="polite">
+        <span class="pulse-dot"></span>
+        <i class="ph-fill ph-shield-check"></i>
+        <span>Conexión Cifrada SSL · Red Segura</span>
+      </div>
+
+      <!-- Perfil del Usuario -->
+      <div class="profile-chip">
+        <div class="avatar">CM</div>
+        <div class="profile-info">
+          <strong>Carlos Mendoza</strong>
+          <span>Cuenta Verificada <i class="ph-fill ph-seal-check text-green"></i></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TARJETA GLOBAL DE SALDO Y NAVEGACIÓN POR SEGMENTO -->
+    <section class="dashboard-hero" aria-label="Resumen de cuenta y selección de modo">
+      <div class="balance-box">
+        <span class="label-muted">Saldo disponible protegido</span>
+        <div class="balance-row">
+          <h2 class="balance-amount" id="globalBalance">$ 2,450.00</h2>
+          <button class="btn-icon-subtle" id="toggleBalanceBtn" aria-label="Ocultar o mostrar saldo">
+            <i class="ph ph-eye" id="eyeIcon"></i>
+          </button>
+        </div>
+        <p class="security-hint">
+          <i class="ph-fill ph-lock-key"></i> Operaciones monitoreadas en tiempo real sin comisiones ocultas.
+        </p>
+      </div>
+
+      <!-- Selector táctil de perfiles / segmentos objetivo -->
+      <div class="segment-selector-wrapper">
+        <span class="selector-label">Selecciona tu experiencia según lo que necesitas hoy:</span>
+        <nav class="segment-tabs" role="tablist" aria-label="Segmentos de usuario">
+          <button class="seg-tab active" role="tab" aria-selected="true" data-target="seg1">
+            <div class="tab-icon"><i class="ph-duotone ph-chart-pie-slice"></i></div>
+            <div class="tab-text">
+              <strong>1. Gastos y Seguridad</strong>
+              <small>Dividir cuentas y control</small>
+            </div>
+          </button>
+
+          <button class="seg-tab" role="tab" aria-selected="false" data-target="seg2">
+            <div class="tab-icon"><i class="ph-duotone ph-hand-tap"></i></div>
+            <div class="tab-text">
+              <strong>2. Modo Fácil Guiado</strong>
+              <small>Paso a paso sin fatiga visual</small>
+            </div>
+          </button>
+
+          <button class="seg-tab" role="tab" aria-selected="false" data-target="seg3">
+            <div class="tab-icon"><i class="ph-duotone ph-bell-ringing"></i></div>
+            <div class="tab-text">
+              <strong>3. Alertas y Consejos</strong>
+              <small>Prioridad y próximos pasos</small>
+            </div>
+            <span class="badge-count" id="seg3Badge">2</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEGMENTO 1: GASTOS, TRANSACCIONES Y CONFIGURACIÓN (INTERFAZ DE VOZ) -->
+    <!-- =================================================================== -->
+    <section id="seg1" class="segment-panel active" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <span class="pill-tag">Eficiencia y Protección</span>
+          <h2>Control de Gastos y Seguridad Activa</h2>
+          <p>Divide gastos al instante, visualiza tus movimientos y mantén tus datos blindados.</p>
+        </div>
+        <!-- Botón de Interfaz Emergente: Voz IA -->
+        <button class="btn-voice-trigger" id="openVoiceModalBtn">
+          <i class="ph-fill ph-microphone"></i>
+          <span>Comando por Voz IA</span>
+        </button>
+      </div>
+
+      <!-- Prevención de errores: Alerta de configuración faltante -->
+      <div class="alert-banner warning" id="seg1ConfigAlert">
+        <div class="alert-icon"><i class="ph-fill ph-warning-circle"></i></div>
+        <div class="alert-body">
+          <strong>Acción preventiva recomendada:</strong> Aún falta activar el límite diario de transferencias en tu configuración de seguridad.
+        </div>
+        <button class="btn-alert-action" id="fixConfigBtn">Completar ahora</button>
+      </div>
+
+      <!-- Divulgación progresiva: Barras de progreso de transacciones y configuración -->
+      <div class="progress-cards-row">
+        <div class="progress-card">
+          <div class="progress-top">
+            <span><i class="ph-bold ph-arrows-left-right"></i> Transacciones del mes completadas</span>
+            <strong id="txProgressLabel">4 de 5 meta mensual</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill green" id="txProgressBar" style="width: 80%;"></div>
+          </div>
+          <small class="feedback-ok"><i class="ph-fill ph-check-circle"></i> Todas verificadas con conexión segura</small>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span><i class="ph-bold ph-shield-check"></i> Configuración de Seguridad</span>
+            <strong id="secProgressLabel">75% Completada</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill blue" id="secProgressBar" style="width: 75%;"></div>
+          </div>
+          <small id="secStatusFeedback" class="feedback-pending">
+            <i class="ph-fill ph-info"></i> Falta 1 ajuste para protección total
+          </small>
+        </div>
+      </div>
+
+      <!-- Arquitectura Segmento 1: Gastos | Transacciones | Configuración -->
+      <div class="grid-3">
+        <!-- Columna 1: Gastos y Divisor Rápido -->
+        <article class="card">
+          <div class="card-head">
+            <i class="ph-duotone ph-calculator card-icon"></i>
+            <h3>Dividir y Contar Gastos</h3>
+          </div>
+          <p class="card-desc">Calcula y envía cobros divididos en segundos.</p>
+
+          <div class="form-group">
+            <label for="splitTotal">Monto total del gasto ($)</label>
+            <input type="number" id="splitTotal" value="120" min="1" step="0.50" />
+          </div>
+
+          <div class="form-group">
+            <label for="splitPeople">Número de personas</label>
+            <div class="stepper">
+              <button type="button" class="step-btn" id="decPeople" aria-label="Restar persona">-</button>
+              <span id="peopleCount">3</span>
+              <button type="button" class="step-btn" id="incPeople" aria-label="Sumar persona">+</button>
+            </div>
+          </div>
+
+          <div class="split-result-box">
+            <span>Cada persona paga:</span>
+            <strong id="splitResult">$ 40.00</strong>
+          </div>
+
+          <!-- Visualización rápida de categorías de gasto -->
+          <div class="visual-bars">
+            <div class="vbar-item">
+              <div class="vbar-meta"><span>Alimentación</span><span>45%</span></div>
+              <div class="vbar-bg"><div class="vbar-val" style="width:45%"></div></div>
+            </div>
+            <div class="vbar-item">
+              <div class="vbar-meta"><span>Servicios y Hogar</span><span>35%</span></div>
+              <div class="vbar-bg"><div class="vbar-val" style="width:35%"></div></div>
+            </div>
+            <div class="vbar-item">
+              <div class="vbar-meta"><span>Transporte</span><span>20%</span></div>
+              <div class="vbar-bg"><div class="vbar-val" style="width:20%"></div></div>
+            </div>
+          </div>
+
+          <button class="btn-primary-green full-width" id="sendSplitBtn">
+            <i class="ph-bold ph-paper-plane-tilt"></i> Enviar cobro dividido
+          </button>
+        </article>
+
+        <!-- Columna 2: Transacciones Rápidas -->
+        <article class="card">
+          <div class="card-head">
+            <i class="ph-duotone ph-lightning card-icon"></i>
+            <h3>Transacciones Rápidas</h3>
+          </div>
+          <p class="card-desc">Contactos frecuentes con identidad verificada.</p>
+
+          <ul class="quick-list" id="seg1TxList">
+            <li class="quick-item">
+              <div class="q-avatar">AL</div>
+              <div class="q-info">
+                <strong>Ana López</strong>
+                <small>División cena · Hoy</small>
+              </div>
+              <div class="q-amount negative">-$ 35.00</div>
+            </li>
+            <li class="quick-item">
+              <div class="q-avatar">MR</div>
+              <div class="q-info">
+                <strong>Marcos Ruiz</strong>
+                <small>Reembolso · Ayer</small>
+              </div>
+              <div class="q-amount positive">+$ 60.00</div>
+            </li>
+            <li class="quick-item">
+              <div class="q-avatar">LF</div>
+              <div class="q-info">
+                <strong>Luz y Fibra</strong>
+                <small>Débito protegido · 10 Dic</small>
+              </div>
+              <div class="q-amount negative">-$ 48.50</div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Columna 3: Configuración de Seguridad -->
+        <article class="card">
+          <div class="card-head">
+            <i class="ph-duotone ph-lock-laminated card-icon"></i>
+            <h3>Configuración Segura</h3>
+          </div>
+          <p class="card-desc">Blindaje de datos y red activa.</p>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <div>
+                <strong>Biometría en pagos</strong>
+                <small>Huella o rostro obligatorio</small>
+              </div>
+              <input type="checkbox" checked disabled />
+              <span class="check-badge"><i class="ph-bold ph-check"></i></span>
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <strong>Filtro Wi-Fi Público</strong>
+                <small>Bloquea redes no cifradas</small>
+              </div>
+              <input type="checkbox" checked disabled />
+              <span class="check-badge"><i class="ph-bold ph-check"></i></span>
+            </label>
+
+            <label class="toggle-row highlight-row" id="limitToggleRow">
+              <div>
+                <strong>Límite diario ($500)</strong>
+                <small id="limitSubtext">Pendiente de activar</small>
+              </div>
+              <input type="checkbox" id="dailyLimitCheckbox" />
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEGMENTO 2: MODO FÁCIL Y GUIADO (SIN FATIGA VISUAL + ASISTENTE IA)  -->
+    <!-- =================================================================== -->
+    <section id="seg2" class="segment-panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <span class="pill-tag">Lectura Clara · Cero Estrés</span>
+          <h2>Envío Paso a Paso y Comprobantes Claros</h2>
+          <p>Instrucciones puntuales, letras grandes y confirmación visual antes de mover tu dinero.</p>
+        </div>
+        <!-- Botón de Interfaz Emergente: Asistente IA -->
+        <button class="btn-assistant-trigger" id="openAssistantBtn">
+          <i class="ph-fill ph-sparkle"></i>
+          <span>Pedir ayuda al Asistente IA</span>
+        </button>
+      </div>
+
+      <!-- Prevención de errores: Alerta por pasos faltantes en la guía -->
+      <div class="alert-banner info" id="seg2StepAlert">
+        <div class="alert-icon"><i class="ph-fill ph-hand-pointing"></i></div>
+        <div class="alert-body" id="seg2StepAlertText">
+          <strong>Paso 1 de 3 pendiente:</strong> Escribe el monto que deseas enviar para continuar de forma segura.
+        </div>
+      </div>
+
+      <!-- Arquitectura Segmento 2: Monto & Guía | Historial | Confirmaciones -->
+      <div class="grid-2-easy">
+        <!-- Bloque Izquierdo: Guía Paso a Paso + Monto -->
+        <article class="card easy-card">
+          <div class="card-head">
+            <i class="ph-duotone ph-signpost card-icon"></i>
+            <h3>Guía Puntual para Enviar Dinero</h3>
+          </div>
+
+          <!-- Indicador de pasos (Divulgación progresiva) -->
+          <div class="stepper-guide" aria-label="Progreso de envío">
+            <div class="guide-step active" id="gStep1">
+              <span class="step-circle">1</span>
+              <span>Monto</span>
+            </div>
+            <div class="guide-line" id="gLine1"></div>
+            <div class="guide-step" id="gStep2">
+              <span class="step-circle">2</span>
+              <span>Destinatario</span>
+            </div>
+            <div class="guide-line" id="gLine2"></div>
+            <div class="guide-step" id="gStep3">
+              <span class="step-circle">3</span>
+              <span>Confirmar</span>
+            </div>
+          </div>
+
+          <!-- Paso 1: Monto -->
+          <div class="guide-box" id="stepBox1">
+            <label for="easyAmount" class="big-label">1. ¿Cuánto dinero vas a enviar?</label>
+            <div class="big-input-wrap">
+              <span class="currency-prefix">$</span>
+              <input type="number" id="easyAmount" placeholder="0.00" min="1" />
+            </div>
+            <button type="button" class="btn-navy-lg" id="toStep2Btn">
+              Continuar al Paso 2 <i class="ph-bold ph-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Paso 2: Destinatario (Oculto inicialmente -> Divulgación progresiva) -->
+          <div class="guide-box hidden" id="stepBox2">
+            <label class="big-label">2. ¿Quién recibe el dinero?</label>
+            <div class="recipient-cards">
+              <button type="button" class="rec-card" data-name="María Elena Torres">
+                <span class="rec-avatar">MT</span>
+                <div>
+                  <strong>María Elena Torres</strong>
+                  <small>Hija · Cuenta verificada</small>
+                </div>
+              </button>
+              <button type="button" class="rec-card" data-name="Jorge Luis Castro">
+                <span class="rec-avatar">JC</span>
+                <div>
+                  <strong>Jorge Luis Castro</strong>
+                  <small>Hermano · Cuenta verificada</small>
+                </div>
+              </button>
+            </div>
+            <div class="btn-row-split">
+              <button type="button" class="btn-outline-lg" id="backToStep1Btn">Volver</button>
+              <button type="button" class="btn-navy-lg" id="toStep3Btn">Revisar datos</button>
+            </div>
+          </div>
+
+          <!-- Paso 3: Confirmación clara -->
+          <div class="guide-box hidden" id="stepBox3">
+            <div class="confirm-summary-card">
+              <h4>3. Revisa que todo esté correcto:</h4>
+              <div class="summary-line">
+                <span>Persona que envía:</span>
+                <strong>Carlos Mendoza (Tú)</strong>
+              </div>
+              <div class="summary-line">
+                <span>Persona que recibe:</span>
+                <strong id="confirmRecipientName">—</strong>
+              </div>
+              <div class="summary-line total-line">
+                <span>Monto a transferir:</span>
+                <strong id="confirmAmountVal">$ 0.00</strong>
+              </div>
+            </div>
+
+            <div class="btn-row-split">
+              <button type="button" class="btn-outline-lg" id="backToStep2Btn">Corregir</button>
+              <button type="button" class="btn-primary-green btn-lg-touch" id="executeEasyTransferBtn">
+                <i class="ph-bold ph-check-circle"></i> Confirmar y Enviar
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bloque Derecho: Historial Limpio y Confirmaciones -->
+        <article class="card easy-card">
+          <div class="card-head">
+            <i class="ph-duotone ph-receipt card-icon"></i>
+            <h3>Historial Puntual y Confirmaciones</h3>
+          </div>
+          <p class="card-desc">Solo los datos esenciales, claros y fáciles de leer.</p>
+
+          <div class="clean-history-list" id="easyHistoryList">
+            <div class="clean-tx-card">
+              <div class="clean-tx-top">
+                <span class="status-pill-ok"><i class="ph-fill ph-check-circle"></i> Pago Confirmado</span>
+                <span class="tx-date">Hoy, 10:15 AM</span>
+              </div>
+              <div class="clean-tx-grid">
+                <div>
+                  <small>Enviado por:</small>
+                  <strong>Carlos Mendoza</strong>
+                </div>
+                <div>
+                  <small>Destinatario:</small>
+                  <strong>María Elena Torres</strong>
+                </div>
+                <div>
+                  <small>Monto transferido:</small>
+                  <strong class="amount-highlight">$ 80.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="clean-tx-card">
+              <div class="clean-tx-top">
+                <span class="status-pill-ok"><i class="ph-fill ph-check-circle"></i> Pago Confirmado</span>
+                <span class="tx-date">Ayer, 04:30 PM</span>
+              </div>
+              <div class="clean-tx-grid">
+                <div>
+                  <small>Enviado por:</small>
+                  <strong>Carlos Mendoza</strong>
+                </div>
+                <div>
+                  <small>Destinatario:</small>
+                  <strong>Farmacia SaludTotal</strong>
+                </div>
+                <div>
+                  <small>Monto transferido:</small>
+                  <strong class="amount-highlight">$ 24.50</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEGMENTO 3: NOTIFICACIONES, RECOMENDACIONES Y AVISOS INTELIGENTES   -->
+    <!-- =================================================================== -->
+    <section id="seg3" class="segment-panel" role="tabpanel">
+      <div class="panel-header">
+        <div>
+          <span class="pill-tag">Información Útil y Priorizada</span>
+          <h2>Bandeja de Prioridad y Próximos Pasos</h2>
+          <p>Entérate primero de lo importante y mejora tu salud financiera con acciones concretas.</p>
+        </div>
+        <!-- Botón de Interfaz Emergente: Avisos Inteligentes IA -->
+        <button class="btn-smart-trigger" id="openSmartNoticeBtn">
+          <i class="ph-fill ph-brain"></i>
+          <span>Ver Avisos Inteligentes</span>
+        </button>
+      </div>
+
+      <!-- Prevención de errores: Aviso importante de alta prioridad -->
+      <div class="alert-banner critical" id="priorityAlertBanner">
+        <div class="alert-icon"><i class="ph-fill ph-bell-ringing"></i></div>
+        <div class="alert-body">
+          <strong>Aviso Importante (Alta Prioridad):</strong> Se programó el cobro automático de tu seguro ($45.00) para mañana. Tienes saldo suficiente, pero confirma que lo revisaste.
+        </div>
+        <button class="btn-alert-action" id="ackPriorityBtn">Marcar como revisado</button>
+      </div>
+
+      <!-- Divulgación progresiva: Resumen de notificaciones revisadas y pasos hechos -->
+      <div class="progress-cards-row">
+        <div class="progress-card">
+          <div class="progress-top">
+            <span><i class="ph-bold ph-envelope-open"></i> Notificaciones revisadas</span>
+            <strong id="notifProgressLabel">1 de 3 revisadas</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill green" id="notifProgressBar" style="width: 33%;"></div>
+          </div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <span><i class="ph-bold ph-trend-up"></i> Recomendaciones aplicadas</span>
+            <strong id="recProgressLabel">1 de 3 completadas</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill blue" id="recProgressBar" style="width: 33%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arquitectura Segmento 3: Bandeja de Notificaciones | Recomendaciones (Próximos pasos vs Ya hechos) -->
+      <div class="grid-2-equal">
+        <!-- Columna 1: Bandeja de Notificaciones y Movimientos -->
+        <article class="card">
+          <div class="card-head-between">
+            <div class="card-head">
+              <i class="ph-duotone ph-tray card-icon"></i>
+              <h3>Bandeja de Notificaciones y Avisos</h3>
+            </div>
+            <div class="filter-pills">
+              <button class="f-pill active" data-filter="all">Todas</button>
+              <button class="f-pill" data-filter="priority">Prioridad</button>
+            </div>
+          </div>
+
+          <div class="notif-list" id="notifList">
+            <div class="notif-item unread" data-type="priority">
+              <div class="notif-badge priority">Prioridad</div>
+              <div class="notif-content">
+                <strong>Cobro programado mañana: $45.00</strong>
+                <p>Seguro Hogar · Se debitará de tu saldo principal a las 09:00 AM.</p>
+              </div>
+              <button class="btn-check-notif" title="Marcar como revisada">
+                <i class="ph-bold ph-check"></i>
+              </button>
+            </div>
+
+            <div class="notif-item unread" data-type="movement">
+              <div class="notif-badge movement">Movimiento</div>
+              <div class="notif-content">
+                <strong>Abono recibido: +$150.00</strong>
+                <p>Transferencia recibida de Empresa Tech S.A. verificada sin comisiones.</p>
+              </div>
+              <button class="btn-check-notif" title="Marcar como revisada">
+                <i class="ph-bold ph-check"></i>
+              </button>
+            </div>
+
+            <div class="notif-item read" data-type="security">
+              <div class="notif-badge ok">Revisada</div>
+              <div class="notif-content">
+                <strong>Inicio de sesión seguro confirmado</strong>
+                <p>Acceso validado desde tu dispositivo habitual en Lima.</p>
+              </div>
+              <span class="done-icon"><i class="ph-fill ph-check-circle"></i></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Columna 2: Recomendaciones (Próximos pasos y Ya hechos) -->
+        <article class="card">
+          <div class="card-head">
+            <i class="ph-duotone ph-compass card-icon"></i>
+            <h3>Recomendaciones para tu Dinero</h3>
+          </div>
+
+          <h4 class="sub-section-title">Próximos pasos sugeridos</h4>
+          <div class="rec-action-list" id="nextStepsList">
+            <div class="rec-box">
+              <div>
+                <strong>Activa el ahorro automático del 10%</strong>
+                <p>Podrías ahorrar $145 este mes sin afectar tus gastos fijos.</p>
+              </div>
+              <button class="btn-primary-green btn-sm complete-rec-btn">Aplicar</button>
+            </div>
+
+            <div class="rec-box">
+              <div>
+                <strong>Agrupa tus suscripciones digitales</strong>
+                <p>Detectamos 2 pagos recurrentes que puedes unificar.</p>
+              </div>
+              <button class="btn-primary-green btn-sm complete-rec-btn">Aplicar</button>
+            </div>
+          </div>
+
+          <h4 class="sub-section-title mt-16">Ya hechos (Logros aplicados)</h4>
+          <div class="rec-done-list" id="doneStepsList">
+            <div class="rec-done-item">
+              <i class="ph-fill ph-check-circle"></i>
+              <span>Alertas de movimientos mayores a $50 activadas</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- INTERFACES EMERGENTES DE IA (MODALES POR SEGMENTO)                  -->
+  <!-- =================================================================== -->
+
+  <!-- 1. Modal Interfaz de Voz IA (Segmento 1) -->
+  <div class="modal-backdrop hidden" id="voiceModal" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="voiceModalTitle"><i class="ph-fill ph-microphone"></i> Asistente de Voz ConectaPay</h3>
+        <button class="close-modal" data-close="voiceModal" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div class="voice-visualizer">
+        <div class="voice-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="voice-prompt" id="voiceTranscript">"Escuchando... Prueba decir: 'Divide 90 dólares entre 3 personas'"</p>
+      </div>
+      <div class="voice-quick-commands">
+        <span>Comandos rápidos de prueba:</span>
+        <button class="chip-cmd" data-cmd="divide">«Dividir $90 entre 3»</button>
+        <button class="chip-cmd" data-cmd="security">«Verificar seguridad de red»</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Modal Asistente IA Amigable (Segmento 2) -->
+  <div class="modal-backdrop hidden" id="assistantModal" role="dialog" aria-modal="true" aria-labelledby="assistantModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="assistantModalTitle"><i class="ph-fill ph-sparkle"></i> Guía Personal IA</h3>
+        <button class="close-modal" data-close="assistantModal" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div class="chat-box" id="assistantChatBox">
+        <div class="chat-msg ai">
+          Hola Carlos 👋. Estoy aquí para ayudarte sin palabras complicadas. ¿Qué necesitas hacer hoy?
+        </div>
+      </div>
+      <div class="assistant-options">
+        <button class="assist-q" data-q="enviar">¿Cómo envío dinero paso a paso?</button>
+        <button class="assist-q" data-q="seguro">¿Cómo sé si mi dinero está seguro?</button>
+        <button class="assist-q" data-q="comprobante">¿Dónde veo quién recibió mi pago?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Modal Avisos Inteligentes IA (Segmento 3) -->
+  <div class="modal-backdrop hidden" id="smartNoticeModal" role="dialog" aria-modal="true" aria-labelledby="smartModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="smartModalTitle"><i class="ph-fill ph-brain"></i> Análisis y Avisos Inteligentes</h3>
+        <button class="close-modal" data-close="smartNoticeModal" aria-label="Cerrar"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div class="smart-insights-body">
+        <div class="insight-highlight">
+          <i class="ph-fill ph-lightbulb"></i>
+          <div>
+            <strong>Oportunidad detectada esta semana:</strong>
+            <p>Tus gastos en alimentación bajaron un 12% respecto al mes pasado. Puedes mover <strong>$50.00</strong> a tu reserva segura sin afectar tu presupuesto.</p>
+          </div>
+        </div>
+        <button class="btn-primary-green full-width" id="applySmartTransferBtn">
+          <i class="ph-bold ph-check-circle"></i> Apartar $50.00 en mi reserva segura
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast Flotante para Feedback Inmediato -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Lógica de la aplicación -->
+  <script src="app.js"></script>
+</body>
+</html>
